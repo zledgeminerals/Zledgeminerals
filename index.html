@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zledge Minerals | Mining Investment Opportunities</title>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+        :root {
+            --bg: #f8f9fb;
+            --surface: #ffffff;
+            --gold: #b8860b;
+            --gold-light: #fdf2d1;
+            --gold-dark: #8b6508;
+            --blue: #1e3a5f;
+            --blue-light: #e8f0f8;
+            --grey-900: #1a1a2e;
+            --grey-700: #3d3d5c;
+            --grey-500: #6b6b80;
+            --grey-100: #f0f0f5;
+            --radius: 16px;
+            --shadow: 0 2px 8px rgba(0,0,0,0.04), 0 1px 3px rgba(0,0,0,0.06);
+            --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--grey-900);
+            min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .top-bar {
+            background: var(--blue);
+            color: #fff;
+            text-align: center;
+            padding: 10px 16px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        .top-bar a { color: var(--gold-light); text-decoration: none; font-weight: 800; }
+
+        .nav {
+            background: var(--surface);
+            padding: 14px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            max-width: 800px;
+            margin: 0 auto;
+            box-shadow: var(--shadow);
+            border-radius: 0 0 var(--radius) var(--radius);
+        }
+        .nav-logo { font-size: 1.5rem; font-weight: 900; letter-spacing: -0.5px; color: var(--blue); }
+        .nav-logo span { color: var(--gold); }
+
+        .hero { max-width: 700px; margin: 40px auto; padding: 0 20px; text-align: center; }
+        .hero-badge {
+            display: inline-block; background: var(--gold-light); color: var(--gold-dark);
+            font-weight: 700; font-size: 0.78rem; padding: 6px 16px; border-radius: 50px;
+            margin-bottom: 16px; letter-spacing: 0.5px; text-transform: uppercase;
+        }
+        .hero h1 { font-size: 2.2rem; font-weight: 900; letter-spacing: -1px; line-height: 1.2; margin-bottom: 12px; }
+        .hero h1 span { color: var(--gold); }
+        .hero p { font-size: 1.05rem; color: var(--grey-500); max-width: 500px; margin: 0 auto; line-height: 1.6; }
+
+        .about-section { max-width: 700px; margin: 40px auto; padding: 0 20px; }
+        .about-card {
+            background: var(--surface); border-radius: var(--radius); padding: 28px 24px;
+            box-shadow: var(--shadow-md); text-align: center;
+        }
+        .about-card h2 { font-size: 1.4rem; font-weight: 900; margin-bottom: 12px; color: var(--blue); }
+        .about-card p { font-size: 0.92rem; color: var(--grey-500); line-height: 1.7; }
+
+        .trust-section { max-width: 700px; margin: 40px auto; padding: 0 20px; text-align: center; }
+        .trust-section h2 { font-size: 1.4rem; font-weight: 900; margin-bottom: 20px; }
+        .trust-grid { display: flex; gap: 14px; flex-wrap: wrap; }
+        .trust-card {
+            flex: 1; min-width: 150px; background: var(--surface); border-radius: var(--radius);
+            padding: 20px 14px; text-align: center; box-shadow: var(--shadow);
+        }
+        .trust-icon { font-size: 2rem; margin-bottom: 8px; }
+        .trust-card h4 { font-weight: 800; margin-bottom: 4px; font-size: 0.85rem; }
+        .trust-card p { font-size: 0.75rem; color: var(--grey-500); line-height: 1.4; }
+
+        .contact-section {
+            max-width: 700px; margin: 40px auto; padding: 40px 24px; text-align: center;
+            background: var(--blue); border-radius: var(--radius); color: #fff;
+        }
+        .contact-section h2 { font-size: 1.5rem; font-weight: 900; margin-bottom: 8px; }
+        .contact-section p { font-size: 0.95rem; opacity: 0.85; margin-bottom: 24px; line-height: 1.5; }
+        .contact-cards { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; margin-bottom: 24px; }
+        .contact-card {
+            background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 12px; padding: 18px 20px; flex: 1; min-width: 150px; text-align: center;
+        }
+        .contact-card .contact-icon { font-size: 1.6rem; margin-bottom: 6px; }
+        .contact-card .contact-label { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; opacity: 0.7; margin-bottom: 4px; }
+        .contact-card .contact-value { font-weight: 800; font-size: 0.95rem; }
+        .contact-card a { color: #fff; text-decoration: none; }
+
+        .btn-whatsapp {
+            display: inline-block; background: #25D366; color: #fff; border: none;
+            padding: 14px 28px; border-radius: 50px; font-weight: 800; font-size: 0.9rem;
+            cursor: pointer; text-decoration: none; box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            transition: all 0.15s;
+        }
+        .btn-whatsapp:active { transform: scale(0.96); }
+
+        .footer {
+            background: var(--grey-900); color: #fff; text-align: center; padding: 24px 20px;
+            font-size: 0.78rem; display: flex; flex-direction: column; gap: 4px;
+        }
+        .footer .credit { color: var(--gold-light); font-weight: 700; }
+        .footer .copyright { color: var(--grey-500); }
+
+        @media (max-width: 500px) {
+            .hero h1 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP BAR -->
+    <div class="top-bar">
+        📞 <a href="tel:+263717511320">+263 71 751 1320</a> &nbsp;|&nbsp; ✉️ <a href="mailto:zledgeminerals@gmail.com">zledgeminerals@gmail.com</a>
+    </div>
+
+    <!-- NAV -->
+    <nav class="nav">
+        <div class="nav-logo">ZLEDGE<span>MINERALS</span></div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-badge">Premium Mining Investments</div>
+        <h1>Invest in <span>Zimbabwe's Mineral Wealth</span></h1>
+        <p>We offer carefully vetted mining claims with verified documentation, geological surveys, and clear ownership. Serious investors only.</p>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about-section">
+        <div class="about-card">
+            <h2>⛏️ About Zledge Minerals</h2>
+            <p>Zledge Minerals is a trusted name in Zimbabwe's mining sector. We hold a portfolio of verified mining claims with full documentation — including mining licenses, geological surveys, and environmental certificates. We deal directly with investors. No middlemen. No hidden fees. Full transparency.</p>
+        </div>
+    </section>
+
+    <!-- TRUST -->
+    <section class="trust-section">
+        <h2>🛡️ Why Work With Us?</h2>
+        <div class="trust-grid">
+            <div class="trust-card">
+                <div class="trust-icon">📋</div>
+                <h4>Verified Documents</h4>
+                <p>All claims backed by licenses, surveys, and certificates.</p>
+            </div>
+            <div class="trust-card">
+                <div class="trust-icon">🔍</div>
+                <h4>Full Transparency</h4>
+                <p>Complete history, assay results, and site visits available.</p>
+            </div>
+            <div class="trust-card">
+                <div class="trust-icon">⚖️</div>
+                <h4>Legal Protection</h4>
+                <p>All transfers handled by registered mining lawyers.</p>
+            </div>
+            <div class="trust-card">
+                <div class="trust-icon">🤝</div>
+                <h4>Direct Owner</h4>
+                <p>Deal directly with us. No agents. No surprises.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact-section">
+        <h2>📞 Get In Touch</h2>
+        <p>Interested in mining investment opportunities? Contact us directly to discuss available claims.</p>
+        <div class="contact-cards">
+            <div class="contact-card">
+                <div class="contact-icon">📱</div>
+                <div class="contact-label">Call or WhatsApp</div>
+                <div class="contact-value"><a href="tel:+263717511320">+263 71 751 1320</a></div>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon">✉️</div>
+                <div class="contact-label">Email</div>
+                <div class="contact-value"><a href="mailto:zledgeminerals@gmail.com">zledgeminerals@gmail.com</a></div>
+            </div>
+        </div>
+        <a href="https://wa.me/263717511320" class="btn-whatsapp" target="_blank">💬 Chat on WhatsApp</a>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <span class="credit">Made by Joshua Jambga</span>
+        <span class="copyright">© 2026 Zledge Minerals. All rights reserved.</span>
+    </footer>
+
+</body>
+</html>
